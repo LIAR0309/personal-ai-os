@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-ai-os"
+version = "0.1.0"
+description = "User-owned, model-independent memory and context layer for an Obsidian Vault"
+readme = "docs/personal-ai-os/README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Personal AI OS contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8,<1"]
+
+[project.scripts]
+personal-ai-os = "personal_ai_os.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["personal_ai_os*"]
+
+[tool.unittest]
+start-directory = "tests"

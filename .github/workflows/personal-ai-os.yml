@@ -1,0 +1,39 @@
+name: Personal AI OS
+
+on:
+  push:
+    paths:
+      - "personal_ai_os/**"
+      - "tests/test_personal_ai_os.py"
+      - "scripts/personal-ai-os.py"
+      - "schemas/personal-ai-os/**"
+      - "config/personal-ai-os.toml"
+      - "pyproject.toml"
+      - ".github/workflows/personal-ai-os.yml"
+  pull_request:
+    paths:
+      - "personal_ai_os/**"
+      - "tests/test_personal_ai_os.py"
+      - "scripts/personal-ai-os.py"
+      - "schemas/personal-ai-os/**"
+      - "config/personal-ai-os.toml"
+      - "pyproject.toml"
+      - ".github/workflows/personal-ai-os.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check personal_ai_os tests scripts/personal-ai-os.py
+      - run: ruff format --check personal_ai_os tests scripts/personal-ai-os.py
+      - run: python -m compileall -q personal_ai_os scripts/personal-ai-os.py
+      - run: python -m unittest discover -s tests -p "test_*.py" -v
+      - run: python -m personal_ai_os --vault . init
+      - run: python -m personal_ai_os --vault . pipeline examples/personal-ai-os/sample-export.json
+      - run: python -m personal_ai_os --vault . audit

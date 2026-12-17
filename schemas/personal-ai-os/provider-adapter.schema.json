@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/personal-ai-os/provider-adapter.schema.json",
+  "title": "Provider Adapter Contract",
+  "type": "object",
+  "required": ["provider", "conversation_id", "messages"],
+  "properties": {
+    "provider": {"type": "string"},
+    "conversation_id": {"type": "string"},
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "content", "created_at"],
+        "properties": {
+          "id": {"type": "string"},
+          "role": {"enum": ["user", "assistant", "system", "tool"]},
+          "content": {"type": "string"},
+          "created_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}

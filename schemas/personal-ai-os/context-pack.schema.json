@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/personal-ai-os/context-pack.schema.json",
+  "title": "Personal AI OS Context Pack",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "provider", "query", "max_chars", "allowed_sensitivity", "items", "instruction"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "provider": {"type": "string"},
+    "query": {"type": "string"},
+    "max_chars": {"type": "integer", "minimum": 1},
+    "allowed_sensitivity": {"type": "array", "items": {"enum": ["public", "private", "restricted"]}},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "content", "sensitivity", "source_ids"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"type": "string"},
+          "title": {"type": "string"},
+          "content": {"type": "string"},
+          "sensitivity": {"enum": ["public", "private", "restricted"]},
+          "source_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "instruction": {"type": "string"}
+  }
+}

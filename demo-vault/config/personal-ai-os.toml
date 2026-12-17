@@ -1,0 +1,15 @@
+# Personal AI OS beta configuration (contains no credentials)
+version = 1
+data_root = "personal-ai-os-data"
+
+[summary]
+provider = "heuristic"
+ollama_url = "http://127.0.0.1:11434"
+ollama_model = "qwen3:1.7b"
+
+[privacy]
+allow_cloud_processing = false
+
+[context]
+max_chars = 12000
+allowed_sensitivity = ["public", "private"]

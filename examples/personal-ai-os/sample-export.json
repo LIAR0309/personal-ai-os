@@ -1,0 +1,24 @@
+{
+  "conversation_id": "demo-conversation-001",
+  "title": "Local-first project planning",
+  "messages": [
+    {
+      "id": "demo-message-001",
+      "role": "user",
+      "created_at": "2026-12-17T09:00:00+09:00",
+      "content": "This is fictional sample data. I prefer a local-first project workflow and want reversible decisions."
+    },
+    {
+      "id": "demo-message-002",
+      "role": "assistant",
+      "created_at": "2026-12-17T09:01:00+09:00",
+      "content": "Start with Markdown and a rebuildable SQLite index. Treat cloud synchronization as a later decision."
+    },
+    {
+      "id": "demo-message-003",
+      "role": "user",
+      "created_at": "2026-12-17T09:02:00+09:00",
+      "content": "Decision: use append-only local logs for the beta."
+    }
+  ]
+}
