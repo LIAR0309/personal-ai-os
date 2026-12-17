@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-import json
 import hashlib
+import json
+from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from .errors import ValidationError
 from .models import RawEvent
@@ -25,22 +26,14 @@ class ImportResult:
 
 def _timestamp(value: Any, fallback_index: int = 0) -> str:
     if isinstance(value, (int, float)):
-        return (
-            datetime.fromtimestamp(value, timezone.utc)
-            .isoformat()
-            .replace("+00:00", "Z")
-        )
+        return datetime.fromtimestamp(value, UTC).isoformat().replace("+00:00", "Z")
     if isinstance(value, str) and value:
         try:
-            return (
-                datetime.fromisoformat(value.replace("Z", "+00:00"))
-                .isoformat()
-                .replace("+00:00", "Z")
-            )
+            return datetime.fromisoformat(value).isoformat().replace("+00:00", "Z")
         except ValueError:
             pass
-    base = datetime(1970, 1, 1, tzinfo=timezone.utc).timestamp() + fallback_index
-    return datetime.fromtimestamp(base, timezone.utc).isoformat().replace("+00:00", "Z")
+    base = datetime(1970, 1, 1, tzinfo=UTC).timestamp() + fallback_index
+    return datetime.fromtimestamp(base, UTC).isoformat().replace("+00:00", "Z")
 
 
 def _actor(value: str) -> str:

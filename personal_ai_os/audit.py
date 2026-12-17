@@ -15,9 +15,7 @@ def audit_store(store: DataStore) -> dict[str, Any]:
     warnings: list[dict[str, str]] = []
     try:
         integrity = store.verify()
-    except (
-        Exception
-    ) as exc:  # audit must report domain and malformed-file errors uniformly
+    except Exception as exc:  # noqa: BLE001 - audit reports malformed stores uniformly
         integrity = None
         errors.append({"kind": "integrity", "message": str(exc)})
     if integrity is not None:

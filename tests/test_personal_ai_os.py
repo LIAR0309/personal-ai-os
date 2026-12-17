@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import contextlib
 import concurrent.futures
+import contextlib
 import io
 import json
 import re
@@ -16,8 +16,12 @@ from personal_ai_os.context import build_context_pack
 from personal_ai_os.errors import IntegrityError, ProviderError, SecurityError
 from personal_ai_os.importers import import_file
 from personal_ai_os.models import RawEvent
-from personal_ai_os.pipeline import rebuild_profile, run_pipeline, summarize_pending
-from personal_ai_os.pipeline import provider_from_settings
+from personal_ai_os.pipeline import (
+    provider_from_settings,
+    rebuild_profile,
+    run_pipeline,
+    summarize_pending,
+)
 from personal_ai_os.policy import RiskInput, assess_change
 from personal_ai_os.search import SearchIndex
 from personal_ai_os.security import assert_cloud_allowed

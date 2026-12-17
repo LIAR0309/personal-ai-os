@@ -9,8 +9,8 @@ from urllib.parse import urlparse
 
 from .audit import audit_store
 from .config import Settings
-from .importers import import_file
 from .errors import SecurityError
+from .importers import import_file
 from .profile import build_profile
 from .search import SearchIndex
 from .storage import AppendResult, DataStore

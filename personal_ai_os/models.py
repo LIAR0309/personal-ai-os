@@ -9,7 +9,6 @@ from typing import Any, ClassVar
 from .errors import ValidationError
 from .utils import sha256_text, stable_id, utc_now
 
-
 ACTORS = {"user", "assistant", "system", "tool"}
 EVENT_TYPES = {"message", "correction", "decision", "activity"}
 SENSITIVITIES = {"public", "private", "restricted"}
@@ -19,7 +18,7 @@ DERIVED_KINDS = {"summary", "memory", "profile-signal", "decision"}
 
 def _valid_timestamp(value: str) -> bool:
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        datetime.fromisoformat(value)
         return True
     except (TypeError, ValueError):
         return False
@@ -60,7 +59,7 @@ class RawEvent:
         consent: str = "local-only",
         metadata: dict[str, Any] | None = None,
         captured_at: str | None = None,
-    ) -> "RawEvent":
+    ) -> RawEvent:
         original_content = content
         identity = {
             "source": source,
@@ -119,7 +118,7 @@ class RawEvent:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, value: dict[str, Any]) -> "RawEvent":
+    def from_dict(cls, value: dict[str, Any]) -> RawEvent:
         record = cls(**value)
         record.validate()
         return record
@@ -166,7 +165,7 @@ class DerivedRecord:
         model: str = "deterministic-v2",
         sensitivity: str = "private",
         kind: str = "summary",
-    ) -> "DerivedRecord":
+    ) -> DerivedRecord:
         identity = {
             "conversation_id": conversation_id,
             "raw_event_ids": sorted(raw_event_ids),
@@ -245,7 +244,7 @@ class DerivedRecord:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, value: dict[str, Any]) -> "DerivedRecord":
+    def from_dict(cls, value: dict[str, Any]) -> DerivedRecord:
         record = cls(**value)
         record.validate()
         return record

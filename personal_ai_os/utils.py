@@ -8,16 +8,15 @@ import os
 import re
 import tempfile
 import time
+from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 
 def utc_now() -> str:
-    return (
-        datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    )
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def canonical_json(value: Any) -> str:
@@ -93,5 +92,5 @@ def read_jsonl(path: Path) -> Iterator[dict[str, Any]]:
                     f"Invalid JSONL in {path}:{line_number}: {exc}"
                 ) from exc
             if not isinstance(value, dict):
-                raise ValueError(f"Expected object in {path}:{line_number}")
+                raise TypeError(f"Expected object in {path}:{line_number}")
             yield value

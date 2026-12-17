@@ -50,13 +50,14 @@ class HeuristicProvider:
 
     DECISION = re.compile(
         r"(決め|採用|確定|方針|選ぶ|使うことに|\bdecision\s*:|\bdecided\b|\bchoose\b|\bwill use\b)",
-        re.I,
+        re.IGNORECASE,
     )
     CORRECTION = re.compile(
-        r"(訂正|違う|ではなく|修正|撤回|correction|actually|not .+ but)", re.I
+        r"(訂正|違う|ではなく|修正|撤回|correction|actually|not .+ but)", re.IGNORECASE
     )
     PREFERENCE = re.compile(
-        r"(好み|好き|嫌い|重視|優先|したい|避け|prefer|like|dislike|want|avoid)", re.I
+        r"(好み|好き|嫌い|重視|優先|したい|避け|prefer|like|dislike|want|avoid)",
+        re.IGNORECASE,
     )
 
     def analyze(self, events: list[RawEvent]) -> dict[str, Any]:
