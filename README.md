@@ -1,5 +1,7 @@
 # Personal AI OS
 
+**English** | [日本語](README.ja.md)
+
 Personal AI OS is a local-first, model-independent memory layer for an Obsidian Vault. It imports AI conversation exports without modifying the source, preserves an auditable raw log, derives searchable memories, and produces bounded context packs for different AI tools.
 
 This public repository contains only source code, documentation, schemas, tests, and fictional sample data. Real conversation logs and generated runtime data are intentionally excluded.
@@ -24,6 +26,12 @@ ChatGPT / Claude / JSON / Markdown exports
           ▼
   provider-neutral Context Packs
 ```
+
+## How thinking-stage data gets in
+
+Day to day, ideas are still in their thinking stage: brainstorming sessions with ChatGPT and notes captured through a custom Discord bot named **Obsidian chat**. The bot transfers both the raw data and a summary to the PC, where they land in the Vault's `Sources/` folder.
+
+Each transferred note contains the date, content, summary, memo, and open questions to check next, with the original memo folded at the end. Summarization is currently handled by Qwen3.5 9B; the plan is to optimize the prompt and move to an even lighter model.
 
 ## Implemented in the beta
 
